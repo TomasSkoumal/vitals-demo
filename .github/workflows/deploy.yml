@@ -1,0 +1,25 @@
+# Simulovaný deploy: nic nenasazuje, jen vyrobí úspěšný běh workflow, jehož čas čte Vitals
+# (poskytovatel github_actions: poslední úspěšný běh zvoleného workflow).
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulace deploye
+        run: |
+          echo "Revize: $(git rev-parse --short HEAD)"
+          echo "Zde by proběhl skutečný deploy, tato aplikace nic nenasazuje."

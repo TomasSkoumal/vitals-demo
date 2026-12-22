@@ -1,0 +1,9 @@
+/.idea/
+/vendor/
+/node_modules/
+/log/*
+!/log/.gitkeep
+/temp/*
+!/temp/.gitkeep
+/.env
+/.docs/

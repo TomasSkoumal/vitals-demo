@@ -1,0 +1,12 @@
+{
+	"name": "demo-fixture-npm",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Zastaralé a zranitelné závislosti pro ladění Vitals. Neinstalují se, slouží jen package-lock.json.",
+	"license": "MIT",
+	"dependencies": {
+		"lodash": "4.17.15",
+		"minimist": "1.2.5",
+		"axios": "0.21.0"
+	}
+}

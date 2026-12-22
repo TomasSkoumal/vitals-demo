@@ -1,0 +1,17 @@
+{
+	"name": "demo/fixture-composer",
+	"description": "Zastaralé a zranitelné závislosti pro ladění Vitals. Neinstalují se, slouží jen composer.lock.",
+	"type": "project",
+	"license": "MIT",
+	"require": {
+		"guzzlehttp/guzzle": "7.4.0",
+		"twig/twig": "3.3.0",
+		"nette/utils": "3.0.0"
+	},
+	"config": {
+		"allow-plugins": false,
+		"audit": {
+			"block-insecure": false
+		}
+	}
+}

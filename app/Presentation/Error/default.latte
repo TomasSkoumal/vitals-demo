@@ -1,0 +1,12 @@
+{block title}Chyba {$code}{/block}
+
+{block content}
+<div class="empty">
+	<div class="empty-header">{$code}</div>
+	<p class="empty-title">{if $code === 404}Taková stránka tu není{elseif $code === 405}Tohle jde jen přes POST{else}Něco se pokazilo{/if}</p>
+	<p class="empty-subtitle text-secondary">{if $code === 500}Chyba je zapsaná v log/.{else}Zkus to jinak.{/if}</p>
+	<div class="empty-action">
+		<a n:href="Home:default" class="btn btn-primary">Zpátky na tlačítka</a>
+	</div>
+</div>
+{/block}

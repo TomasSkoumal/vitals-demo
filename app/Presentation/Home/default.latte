@@ -1,0 +1,46 @@
+{block title}Vyrobit chybu{/block}
+
+{block content}
+<div n:if="$done" class="alert alert-success" role="alert">
+	Hotovo: {$done->title}. Záznam je v <code>{$done->logFile}</code>.
+</div>
+
+<p class="text-secondary">
+	Testovací aplikace pro Vitals. Každé tlačítko odešle POST a zapíše chybu do <code>log/</code> ve formátu Tracy
+	(produkční režim). Zprávy jsou smyšlené, aplikace nemá databázi ani tajemství.
+</p>
+
+<div class="row row-cards">
+	<div n:foreach="$scenarios as $scenario" class="col-md-6 col-lg-4">
+		<div class="card h-100">
+			<div class="card-body d-flex flex-column">
+				<h3 class="card-title">{$scenario->title}</h3>
+				<p class="text-secondary">{$scenario->description}</p>
+				<div class="mt-auto d-flex align-items-center justify-content-between">
+					<span class="text-secondary small"><code>{$scenario->logFile}</code></span>
+					<form n:href="Scenario:run $scenario->id" method="post">
+						<button type="submit" class="btn btn-primary" data-scenario="{$scenario->id}">Spustit</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="card mt-4">
+	<div class="card-header"><h3 class="card-title">Soubory v log/</h3></div>
+	<div class="table-responsive">
+		<table class="table table-vcenter card-table">
+			<thead><tr><th>Soubor</th><th class="text-end">Velikost (B)</th><th>Změněno</th></tr></thead>
+			<tbody>
+				<tr n:foreach="$logFiles as $file">
+					<td><code>{$file['name']}</code></td>
+					<td class="text-end">{$file['size']}</td>
+					<td>{$file['modified']|date:'j. n. Y H:i:s'}</td>
+				</tr>
+				<tr n:if="!$logFiles"><td colspan="3" class="text-secondary">Zatím žádné.</td></tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+{/block}

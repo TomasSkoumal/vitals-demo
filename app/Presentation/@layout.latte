@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>{ifset title}{include title|stripHtml} · {/ifset}Vitals demo</title>
+	<link rel="icon" href="{$basePath}/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="{$basePath}/lib/tabler/tabler.min.css?v={=filemtime(__DIR__ . '/../../www/lib/tabler/tabler.min.css')}">
+	<script src="{$basePath}/lib/tabler/tabler.min.js?v={=filemtime(__DIR__ . '/../../www/lib/tabler/tabler.min.js')}" defer></script>
+</head>
+<body>
+<script src="{$basePath}/lib/tabler/tabler-theme.min.js?v={=filemtime(__DIR__ . '/../../www/lib/tabler/tabler-theme.min.js')}"></script>
+<div class="page">
+	<header class="navbar navbar-expand-md d-print-none">
+		<div class="container-xl">
+			<a n:href="Home:default" class="navbar-brand navbar-brand-autodark">Vitals demo</a>
+			<div class="navbar-nav flex-row ms-auto">
+				<a href="?theme=dark" class="nav-link hide-theme-dark">Tmavý režim</a>
+				<a href="?theme=light" class="nav-link hide-theme-light">Světlý režim</a>
+			</div>
+		</div>
+	</header>
+	<div class="page-wrapper">
+		<div class="page-header d-print-none">
+			<div class="container-xl">
+				<h2 class="page-title">{include title}</h2>
+			</div>
+		</div>
+		<div class="page-body">
+			<div class="container-xl">
+				{include content}
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>

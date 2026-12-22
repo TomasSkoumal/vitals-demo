@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$container = App\Bootstrap::bootCli()->createContainer();
+
+// Příkazy se berou z DI: stačí zaregistrovat službu odvozenou od Symfony Command (nebo rozšíření balíčku).
+$application = new Symfony\Component\Console\Application('vitals-demo');
+foreach ($container->findByType(Symfony\Component\Console\Command\Command::class) as $name) {
+	$command = $container->getService($name);
+	assert($command instanceof Symfony\Component\Console\Command\Command);
+	$application->addCommand($command);
+}
+
+exit($application->run());

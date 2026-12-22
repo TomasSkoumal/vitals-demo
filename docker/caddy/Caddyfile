@@ -1,0 +1,14 @@
+{
+	servers {
+		# před tímto Caddy může stát další (HTTPS terminuje on), ať se X-Forwarded-Proto nepřepíše
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	# jen www/ je veřejné, log/ a temp/ leží mimo document root
+	root * /var/www/html/www
+	php_fastcgi php:9000
+	file_server
+	encode gzip
+}

@@ -1,0 +1,27 @@
+extensions:
+	vitals: VitalsProbe\Bridges\NetteExtension
+
+parameters:
+	# log/ je mimo document root (www/), takže ho web nikdy nevydá
+	logDir: %appDir%/../log
+
+http:
+	# před aplikací stojí reverzní proxy (Caddy), ať Nette generuje https:// odkazy
+	proxy:
+		- 10.0.0.0/8
+		- 172.16.0.0/12
+		- 192.168.0.0/16
+		- 127.0.0.1
+
+application:
+	errorPresenter: Error
+	mapping:
+		*: App\Presentation\*\**Presenter
+
+latte:
+	strictTypes: yes
+
+services:
+	- App\Core\RouterFactory::createRouter
+	- App\Model\ScenarioCatalog
+	- App\Model\LogOverview(%logDir%)
