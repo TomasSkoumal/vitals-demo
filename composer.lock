@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "966c6e95e9a586a622be2d8eb76702ae",
+    "content-hash": "99bfa224f29cf69b2163d0afed82b669",
     "packages": [
         {
             "name": "latte/latte",
@@ -1811,23 +1811,7 @@
                     "VitalsProbe\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "VitalsProbe\\Tests\\": "tests/src/"
-                }
-            },
-            "scripts": {
-                "phpstan": [
-                    "phpstan analyse --no-progress --no-ansi --memory-limit=512M"
-                ],
-                "tester": [
-                    "tester tests/Cases -C --colors 0"
-                ],
-                "test": [
-                    "@phpstan",
-                    "@tester"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1839,10 +1823,11 @@
                 "status"
             ],
             "support": {
-                "source": "https://github.com/TomasSkoumal/vitals-probe/tree/v1.0.0",
-                "issues": "https://github.com/TomasSkoumal/vitals-probe/issues"
+                "issues": "https://github.com/TomasSkoumal/vitals-probe/issues",
+                "source": "https://github.com/TomasSkoumal/vitals-probe/tree/v1.0.0"
             },
-            "time": "2026-12-22T18:30:33+00:00"
+            "time": "2026-12-22T18:30:33+00:00",
+            "published-time": "2026-12-22T20:08:09+00:00"
         },
         {
             "name": "tracy/tracy",
